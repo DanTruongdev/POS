@@ -1,0 +1,15 @@
+using MediatR;
+using SCADA.System.Application.Common.Models;
+
+namespace SCADA.System.Application.Features.Devices.Commands.CreateDevice;
+
+public class CreateDeviceCommand : IRequest<Result<Guid>>
+{
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public string IpAddress { get; set; } = string.Empty;
+    public int Port { get; set; }
+    public string? Protocol { get; set; }
+    public int PollingIntervalMs { get; set; } = 1000;
+    public bool IsEnabled { get; set; } = true;
+}
